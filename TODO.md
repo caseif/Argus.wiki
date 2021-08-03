@@ -9,19 +9,19 @@ This list was last updated on 2021/02/19.
 Resource management is being overhauled to support the use of both [ARP](https://github.com/caseif/libarp) packages and
 in-memory resources.
 
-- [ ] Complete [libarp](https://github.com/caseif/libarp) (ETA 2-4 weeks)
-- [ ] Write arptool (libarp wrapper) (ETA 1-2 weeks)
-- [ ] Integrate libarp into Argus (ETA quick)
-- [ ] Add events for resource loading/unloading (ETA quick)
-- [ ] Make shaders/materials resources (ETA quick)
+- [x] Complete [libarp](https://github.com/caseif/libarp) (ETA 2-4 weeks)
+- [x] Write arptool (libarp wrapper) (ETA 1-2 weeks)
+- [x] Integrate libarp into Argus (ETA quick)
+- [x] Add events for resource loading/unloading (ETA quick)
+- [x] Make shaders/materials resources (ETA quick)
 - [ ] Perform shader/material deinitialization in event handlers instead of through direct invocation (ETA quick)
-- [ ] Pre-pack required resources as in-memory ARP in binary (ETA 1 week)
+- [x] Pre-pack required resources as in-memory ARP in binary (ETA 1 week)
 
 ### Renderer
 
 The renderer needs some light refactoring, and additional graphical backends are planned. This is non-blocking.
 
-- [ ] Generate `glfuncs.h` on CMake configure (ETA 1 week)
+- [x] Generate `glfuncs.h` on CMake configure (ETA 1 week)
 - [ ] Add built-in post-processing effects (ETA 1-2 weeks)
 - [ ] Add functions for getting available display capabilities (resolution, refresh rate, etc.)
 - [ ] Write OpenGL ES backend (`render_opengl_es`) (ETA 2-4 weeks)
