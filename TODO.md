@@ -2,7 +2,7 @@
 
 This is a non-exhaustive list of tasks that need to be completed in order to bring Argus into a usable state.
 
-This list was last updated on 2021/02/19.
+This list was last updated on 2021/09/07.
 
 ### Resource management
 
