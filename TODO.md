@@ -14,7 +14,7 @@ in-memory resources.
 - [x] Integrate libarp into Argus (ETA quick)
 - [x] Add events for resource loading/unloading (ETA quick)
 - [x] Make shaders/materials resources (ETA quick)
-- [ ] Perform shader/material deinitialization in event handlers instead of through direct invocation (ETA quick)
+- [x] Perform shader/material deinitialization in event handlers instead of through direct invocation (ETA quick)
 - [x] Pre-pack required resources as in-memory ARP in binary (ETA 1 week)
 
 ### Renderer
@@ -22,8 +22,8 @@ in-memory resources.
 The renderer needs some light refactoring, and additional graphical backends are planned. This is non-blocking.
 
 - [x] Generate `glfuncs.h` on CMake configure (ETA 1 week)
-- [ ] Add built-in post-processing effects (ETA 1-2 weeks)
-- [ ] Add functions for getting available display capabilities (resolution, refresh rate, etc.)
+- [ ] Add built-in post-processing effects (ETA 2-3 weeks)
+- [ ] Add functions for getting available display capabilities (resolution, refresh rate, etc.) (ETA quick)
 - [ ] Write OpenGL ES backend (`render_opengl_es`) (ETA 2-4 weeks)
 - [ ] Write Vulkan backend (`render_vulkan`) (ETA 2-3 months)
 
@@ -31,7 +31,7 @@ The renderer needs some light refactoring, and additional graphical backends are
 
 The `input` module needs a significant rewrite to abstract away lower-level input processing.
 
-- [ ] Rewrite `input` module (ETA 2-4 weeks)
+- [ ] Rewrite `input` module (ETA 4-6 weeks)
 
 ### ECS
 
