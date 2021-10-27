@@ -50,22 +50,22 @@ Additionally, a `module.cmake` file may be provided to enable more complex confi
 
 Parameters may include CMake variables such as ${SOMELIB_INCLUDE_DIR} which will be expanded at configure time.
 
-**Bold** text indicates a required parameter.
+**Bold** text indicates a required parameter. Parameters with a list type must be a comma-separated list (e.g. `list_key = item1,item2`).
 
-| Name | Description |
-| :-- | :-- |
-| **name** | The name of the module. Must be alphanumeric and unique. |
-| **type** | The type of the module. Must be one of {`static`, `dynamic`, `library`}. |
-| **languages** | The languages the module is written in [as specified by CMake](https://cmake.org/cmake/help/latest/command/project.html). Must be a semicolon-separated list (e.g. `C;CXX`). |
-| engine_module_deps | The engine modules this module is dependent on. Must be a semicolon-separated list and must follow the dependency rules outlined above. |
-| engine_library_deps | The engine libraries this module is dependent on. Must be a semicolon-separated list. |
-| include_dirs | Directories which should be included when compiling this module. This is intended exclusively for external libraries, as `include` directories from dependency modules are implicitly included. |
-| linker_deps | Libraries which should be linked with this module. Like `include_dirs`, this is intended exclusively for external libraries. |
-| linker_deps_msvc | Libraries which should be linked only when building with MSVC. |
-| linker_deps_gcc | Libraries which should be linked only when building with GCC or Clang. |
-| extra_source_dirs | Additional directories which should be scanned for compile units. This is mainly intended for generated sources. |
-| required_packages | Libraries which should be located via CMake's `find_package` at configure time. The build will fail if they cannot be located. |
-| optional_packages | Similar to `required_packages`, but for optional packages that will not fail the build if not found. |
+| Name | Type | Description |
+| :-- | :-- | :-- |
+| **name** | string | The name of the module. Must be alphanumeric and unique. |
+| **type** | string | The type of the module. Must be one of {`static`, `dynamic`, `library`}. |
+| **languages** | list | The languages the module is written in [as specified by CMake](https://cmake.org/cmake/help/latest/command/project.html). |
+| engine_module_deps | list | The engine modules this module is dependent on. Must follow the dependency rules outlined above. |
+| engine_library_deps | list | The engine libraries this module is dependent on. |
+| include_dirs | list | Directories which should be included when compiling this module. This is intended exclusively for external libraries, as `include` directories from dependency modules are implicitly included. |
+| linker_deps | list | Libraries which should be linked with this module. Like `include_dirs`, this is intended exclusively for external libraries. |
+| linker_deps_msvc | list | Libraries which should be linked only when building with MSVC. |
+| linker_deps_gcc | list | Libraries which should be linked only when building with GCC or Clang. |
+| extra_source_dirs | list | Additional directories which should be scanned for compile units. This is mainly intended for generated sources. |
+| required_packages | list | Libraries which should be located via CMake's `find_package` at configure time. The build will fail if they cannot be located. |
+| optional_packages | list | Similar to `required_packages`, but for optional packages that will not fail the build if not found. |
 
 ### Module Variables (`.cmake`)
 
@@ -81,3 +81,7 @@ Additionally, the script is run in the context of a project specific to the modu
 | `MODULE_PROJECT_DIR` | The root directory of the module (equivalent to `PROJECT_SOURCE_DIR`). |
 | `ROOT_PROJECT_DIR` | The directory of the root project (the one responsible for building all the modules and linking them together). |
 | `MODULE_GENERATED_DIR` | The directory to emit generated headers and sources to (files should be written to `${MODULE_GENERATED_DIR}/${INCLUDE_DIR_NAME}` and `${MODULE_GENERATED_DIR}/${SOURCE_DIR_NAME}` respectively). |
+
+## Module Resources
+
+Modules may include internal resources by means of the `res` directory. If this directory exists in a module's root directory, its contents will be packed into an [ARP](https://github.com/caseif/libarp) package and embedded into the module binary during compilation. The module's source files may then include `internal/<module name>/resources.h`, which will contain the binary content of the generated package. This content can then be passed directly to the resource manager via `ResourceManager::instance().add_memory_package` to make its contents available for use.
