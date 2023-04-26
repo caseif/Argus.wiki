@@ -66,4 +66,4 @@ Render backend targeting legacy OpenGL. Requires support for OpenGL 2.0 as well 
 
 ### `render_vulkan`
 
-Render backend targeting Vulkan. Currently a work-in-progress and can only perform basic context and device initialization.
+Render backend targeting Vulkan. Currently a work-in-progress and is much less performant than the GL/GL ES backends.
