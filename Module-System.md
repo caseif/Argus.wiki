@@ -1,8 +1,8 @@
 # Module System
 
-Argus is designed to be highly modular and as such is architected around a system of "modules" or discrete projects which contain code pertaining to a particular system of the engine. For instance, input is handled by a dedicated module, while resource management is handled by another.
+Argus is designed to be highly modular and as such is architected around a system of "modules," or discrete projects which contain code pertaining to a particular system of the engine. For instance, input is handled by a dedicated module, while resource management is handled by another.
 
-Modules may declare dependencies at build time upon other modules, in which case they will have access to those modules' headers and therefore functionality. For static and dynamic modules, these dependency chains _must_ be linear - circular dependencies are not allowed and will cause either a configuration error or a runtime error, depending on the type of module in violation.
+Modules may declare dependencies at build time upon other modules, in which case they will have access to those modules' headers and therefore functionality. For static and dynamic modules, these dependency chains _must_ be linear - circular dependencies are not allowed and will cause either a configuration error or a runtime error, depending on the type of module.
 
 ## Types of Modules
 
@@ -20,7 +20,7 @@ The dependency topology of static modules is validated at configure-time and a h
 
 ### Dynamic Modules
 
-Dynamic modules are dynamically-linked libraries which exist in the filesystem alongside the engine and are loaded on-demand at runtime. They may be requested by the client via the engine configuration, or they may be requested by other modules during the "Load" lifecycle stage. These modules are intended for two purposes: first, to allow compile-time linking with libraries which may or may not be available on the target system, and second, to allow the client to extend the engine's functionality with C++ code rather than simple scripts.
+Dynamic modules are dynamically-linked libraries which exist in the filesystem alongside the engine and are loaded on-demand at runtime. They may be requested by the client via the engine configuration, or they may be requested by other modules during the `Load` lifecycle stage. These modules are intended for two purposes: first, to allow compile-time linking with libraries which may or may not be available on the target system, and second, to allow the client to extend the engine's functionality with C++ code rather than simple scripts.
 
 The dependency topology of dynamic modules is validated at runtime. If a dynamic module which is part of a cyclical dependency chain is requested, the engine initialization routine will panic and halt. Dynamic modules may depend on all types of engine modules.
 
@@ -35,7 +35,7 @@ module_root
  |_ res
  |   |_ [Root resource filesystem goes here]
  |_ src
- |  |__ [C/C++ sources go here]
+ |   |_ [C/C++ sources go here]
  |_ module.cmake
  |_ module.properties
 ```
@@ -48,7 +48,7 @@ Additionally, a `module.cmake` file may be provided to enable more complex confi
 
 ### Module Parameters (`.properties`)
 
-Parameters may include CMake variables such as ${SOMELIB_INCLUDE_DIR} which will be expanded at configure time.
+Parameters may include CMake variables such as `${SOMELIB_INCLUDE_DIR}` which will be expanded at configure time.
 
 **Bold** text indicates a required parameter. Parameters with a list type must be a comma-separated list (e.g. `list_key = item1,item2`).
 
@@ -61,8 +61,9 @@ Parameters may include CMake variables such as ${SOMELIB_INCLUDE_DIR} which will
 | engine_library_deps | list | The engine libraries this module is dependent on. |
 | include_dirs | list | Directories which should be included when compiling this module. This is intended exclusively for external libraries, as `include` directories from dependency modules are implicitly included. |
 | linker_deps | list | Libraries which should be linked with this module. Like `include_dirs`, this is intended exclusively for external libraries. |
-| linker_deps_msvc | list | Libraries which should be linked only when building with MSVC. |
-| linker_deps_gcc | list | Libraries which should be linked only when building with GCC or Clang. |
+| linker_deps_win32 | list | Libraries which should be linked only when building for Win32 platforms. |
+| linker_deps_linux | list | Libraries which should be linked only when building for Linux-based platforms. |
+| linker_deps_macos | list | Libraries which should be linked only when building for macOS platforms. |
 | extra_source_dirs | list | Additional directories which should be scanned for compile units. This is mainly intended for generated sources. |
 | required_packages | list | Libraries which should be located via CMake's `find_package` at configure time. The build will fail if they cannot be located. |
 | optional_packages | list | Similar to `required_packages`, but for optional packages that will not fail the build if not found. |
