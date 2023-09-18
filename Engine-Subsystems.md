@@ -26,6 +26,10 @@ Basic entity-component-system implementation. Currently not in use by any other 
 
 Subsystem responsible for resource management. Other subsystems may register loaders for specific resource types which will be automatically used when such resources are loaded.
 
+### `scripting`
+
+Subsystem providing a framework for a scripting engine. Provides functions for loading scripts, invoking functions from them, and binding C++ types and functions. Also provides a framework for plugins which may register themselves to handle these functionalities.
+
 ### `wm`
 
 "**W**indow **M**anagement" subsystem responsible for determining display capabilities and creating/destroying windows as well as abstracting window events for dispatch to other subsystems.
@@ -52,6 +56,14 @@ Subsystem providing an abstract game world representation. Currently provides co
 
 ## Dynamic Modules
 
+### `scripting_lua`
+
+Scripting backend for the Lua language.
+
+### `scripting_angelscript`
+
+Currently mostly stubbed. Intended to provide a scripting backend for the AngelScript language.
+
 ### `render_opengl`
 
 Render backend targeting modern OpenGL. Requires support for OpenGL 3.3, but can use OpenGL 4 features as well as extensions if available.
@@ -66,4 +78,4 @@ Render backend targeting legacy OpenGL. Requires support for OpenGL 2.0 as well 
 
 ### `render_vulkan`
 
-Render backend targeting Vulkan. Currently a work-in-progress and is much less performant than the GL/GL ES backends.
+Render backend targeting Vulkan. Currently a work-in-progress and is generally less performant than the GL/GL ES backends.
