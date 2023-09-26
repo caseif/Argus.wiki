@@ -23,8 +23,8 @@ The renderer needs some light refactoring, and additional graphical backends are
 
 - [x] Generate `glfuncs.h` on CMake configure (ETA 1 week)
 - [ ] Add built-in post-processing effects (ETA 2-3 weeks)
-- [ ] Add functions for getting available display capabilities (resolution, refresh rate, etc.) (ETA quick)
-- [ ] Write OpenGL ES backend (`render_opengl_es`) (ETA 2-4 weeks)
+- [x] Add functions for getting available display capabilities (resolution, refresh rate, etc.) (ETA quick)
+- [x] Write OpenGL ES backend (`render_opengl_es`) (ETA 2-4 weeks)
 - [ ] Write Vulkan backend (`render_vulkan`) (ETA 2-3 months)
 
 ### Input
@@ -50,7 +50,7 @@ A module for managing sound will be needed.
 A scripting engine is required to provide an alternative to implementing game logic as a plug-in module. The engine
 will most likely use Lua as its language. A stretch goal is to design and implement a custom scripting language.
 
-- [ ] Write scripting module (`scripting`) (ETA 2-3 months)
+- [x] Write scripting module (`scripting`) (ETA 2-3 months)
 - [ ] Possibly write custom scripting language (far-future) (ETA ???)
 
 ### UI
