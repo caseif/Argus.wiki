@@ -6,7 +6,7 @@ Modules may declare dependencies at build time upon other modules, in which case
 
 ## Types of Modules
 
-Modules take one of three forms at the moment: static modules, engine libraries, and dynamic modules. Modules are separated according to their type within the `engine` directory in the repository root.
+Modules take one of four forms at the moment: static modules, engine libraries, dynamic modules, and executable modules. Modules are separated according to their type within the `engine` directory in the repository root.
 
 ### Engine Libraries
 
@@ -23,6 +23,10 @@ The dependency topology of static modules is validated at configure-time and a h
 Dynamic modules are dynamically-linked libraries which exist in the filesystem alongside the engine and are loaded on-demand at runtime. They may be requested by the client via the engine configuration, or they may be requested by other modules during the `Load` lifecycle stage. These modules are intended for two purposes: first, to allow compile-time linking with libraries which may or may not be available on the target system, and second, to allow the client to extend the engine's functionality with C++ code rather than simple scripts.
 
 The dependency topology of dynamic modules is validated at runtime. If a dynamic module which is part of a cyclical dependency chain is requested, the engine initialization routine will panic and halt. Dynamic modules may depend on all types of engine modules.
+
+### Executable Modules
+
+Executable modules are, as their name suggests, built as executables and linked against the base Argus library. They currently have access to all includes (including internal includes) from all modules. They emit standalone artifacts to the `bin` and `dist/bin` directories in the build directory and do not affect other modules in any way.
 
 ## Filesystem Structure
 
