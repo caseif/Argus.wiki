@@ -96,6 +96,12 @@ Render backend targeting legacy OpenGL. Requires support for OpenGL 2.0 as well 
 
 Render backend targeting Vulkan. Currently a work-in-progress and is generally less performant than the GL/GL ES backends.
 
+## Executables
+
+### `argus_bootstrap`
+
+Simple bootstrapper for the engine. Accepts a single command line argument specifying the namespace to be used. It will attempt to load `client.json` as a resource under this namespace and proceed to spin up the engine according to the configuration inside.
+
 ## Auxiliary
 
 A number of `*_rustabi` modules are provided to expose Rust bindings to modules otherwise written in C++. For the most part these are just ergonomic shims over the respective C ABIs (which in turn are shims over the C++ ABIs).
