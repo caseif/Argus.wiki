@@ -12,6 +12,14 @@ Basic utility library used throughout the engine, with some responsibility for a
 
 Helper library for shader processing. Currently exposes a single function for converting a set of GLSL shaders to their respective representations in SPIR-V. This helper is written in Rust and exposed via FFI and a simple C++ wrapper.
 
+### `argus_macros`
+
+Miscellaneous procedural macros for use in Rust code across the project.
+
+### `scripting_bind`
+
+Provides procedural macros for automated type/field/function binding for the `scripting` module. This encompasses two other crates, `scripting_bind_macros` and `scripting_bind_types`, which provide the actual macro and type definitions respectively.
+
 ## Static modules
 
 ### `core`
@@ -29,6 +37,10 @@ Subsystem responsible for resource management. Other subsystems may register loa
 ### `scripting`
 
 Subsystem providing a framework for a scripting engine. Provides functions for loading scripts, invoking functions from them, and binding C++ types and functions. Also provides a framework for plugins which may register themselves to handle these functionalities.
+
+### `scripting_rust_init`
+
+Temporary module for initializing script bindings registered via `scripting_rustabi`. This is necessary due to the Rust ABI utilizing proc-macros for binding registration in lieu of each module explicitly registering its own bindings during initialization. Eventually this will be folded into `scripting` once it has been rewritten in Rust.
 
 ### `wm`
 
@@ -68,6 +80,10 @@ Currently mostly stubbed. Intended to provide a scripting backend for the AngelS
 
 Render backend targeting modern OpenGL. Requires support for OpenGL 3.3, but can use OpenGL 4 features as well as extensions if available.
 
+### `render_opengl_rust`
+
+Render backend targeting modern OpenGL and written in Rust. This is a direct rewrite of `render_opengl` and will ultimately supercede it.
+
 ### `render_opengles`
 
 Render backend targeting OpenGL ES 3.0.
@@ -79,3 +95,7 @@ Render backend targeting legacy OpenGL. Requires support for OpenGL 2.0 as well 
 ### `render_vulkan`
 
 Render backend targeting Vulkan. Currently a work-in-progress and is generally less performant than the GL/GL ES backends.
+
+## Auxiliary
+
+A number of `*_rustabi` modules are provided to expose Rust bindings to modules otherwise written in C++. For the most part these are just ergonomic shims over the respective C ABIs (which in turn are shims over the C++ ABIs).
